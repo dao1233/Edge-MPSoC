@@ -2,6 +2,10 @@ Edge-MPSoC: A RISC-V System-on-Chip (SoC) framework for Edge AI including RTL mo
 
 ---
 
+![SoC block diagram](docs/soc_block_diagram.png)
+
+---
+
 ## Directory Overview
 
 * **`app/`**: Contains application source files (`start.s`) and the linker script (`sections.lds`). These are compiled into executable binaries for SRAM.
