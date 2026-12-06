@@ -377,6 +377,42 @@ module npu_wrapper #(
                                         );
 
    // =========================================================================
+   // NPU CORE CV32E41P WITH OBI_TO_AXI BRIDGE
+   // =========================================================================
+   cv32e41p_core i_cv32e41p_core (
+
+                                   .clk_i           ( clk_i           ),
+                                   .rst_ni          ( rst_ni          ),
+
+                                   .npu_core_data   ( npu_core_data   ),
+                                   .npu_core_valid  ( npu_core_valid  ),
+                                   .npu_core_ready  ( npu_core_ready  ),
+                                   .npu_core_keep   ( npu_core_keep   ),
+                                   .npu_core_last   ( npu_core_last_raw )
+                                   );   
+
+   obi_to_axi #(
+                        .AXI_DATA_WIDTH   ( 64              ),
+                        .AXI_ADDR_WIDTH   ( 32              ),
+                        .AXI_ID_WIDTH     ( 4               ),
+                        .AXI_USER_WIDTH   ( 1               ),
+                        .OBI_DATA_WIDTH   ( 32              ),
+                        .OBI_ADDR_WIDTH   ( 32              ),
+                        .OBI_ID_WIDTH     ( 4               ),
+                        .OBI_USER_WIDTH   ( 1               )
+                        ) i_obi_to_axi_bridge (
+
+                                                .clk_i           ( clk_i           ),
+                                                .rst_ni          ( rst_ni          ),
+
+                                                .obi_req_i       ( regs_hwif_out.obi_req.value.value ),
+                                                .obi_resp_o      ( regs_hwif_out.obi_resp.value.value ),
+
+                                                .axi_req_o       ( axil_req        ),
+                                                .axi_resp_i      ( axil_resp       )
+                                                );                                 
+
+   // =========================================================================
    // DEBUG PRINTS
    // =========================================================================
    integer  ar_count;
