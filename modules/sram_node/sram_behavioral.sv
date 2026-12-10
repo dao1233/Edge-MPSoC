@@ -15,6 +15,7 @@ module sram_behavioral #(
 
                             output logic		 rvalid_o,
                             output logic [DataWidth-1:0] rdata_o
+                            // output logic gnt_o
                            );
 
    // =========================================================================
@@ -45,6 +46,7 @@ module sram_behavioral #(
       if (!rst_ni) begin
          rvalid_o <= 1'b0;
       end else begin
+//         gnt_o <= req_i; // gnt goes high 1 cycle after a request - test (gnt goes high as soon as buffer is ready and add/req is accepted)
          rvalid_o <= req_i; // rvalid goes high 1 cycle after a request
       end
    end
