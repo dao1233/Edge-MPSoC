@@ -559,9 +559,23 @@ module npu_wrapper #(
                                         );
 
    // =========================================================================
+   // Instantiate CV32E41P CORE PACKAGE WITH SRAM INSTRUCTION AND DATA MEMORY
+   // =========================================================================
+   cv32e41p_top #(
+        .AddrWidth(32),
+        .DataWidth(32),
+        .MemDepth(1024),
+        .InitFileData("/home/dao-nguyen/Desktop/thesis_SoC/Edge-MPSoC/modules/npu_wrapper/CV32_package/core_mem/core_dataMem_init.mem"),
+        .InitFileInstr("/home/dao-nguyen/Desktop/thesis_SoC/Edge-MPSoC/app/app_cv32e41p/firmware.hex")
+    ) cv32e41p_top_i (
+        .clk_i(clk_i),
+        .rst_ni(rst_ni)
+    );
+
+   // =========================================================================
    // NPU CORE CV32E41P WITH OBI_TO_AXI BRIDGE
    // =========================================================================
-   cv32e41p_core i_cv32e41p_core (
+/*   cv32e41p_core i_cv32e41p_core (
 
                                    .clk_i           ( clk_i           ),
                                    .rst_ni          ( rst_ni          ),
@@ -593,7 +607,7 @@ module npu_wrapper #(
                                                 .axi_req_o       ( axil_req        ),
                                                 .axi_resp_i      ( axil_resp       )
                                                 );                                 
-
+*/
    // =========================================================================
    // DEBUG PRINTS
    // =========================================================================
