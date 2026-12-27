@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# use like this: ./gen_mem 1024
+# use like this: ./gen_core_data_mem 1024
 # the number is the number of elements in the memory
 
 # Check if a parameter was provided
@@ -10,7 +10,7 @@ if [ -z "$1" ]; then
 fi
 
 NUM_ELEMENTS=$1
-OUTPUT_FILE="core_dataMem_init.mem"
+OUTPUT_FILE="core_Mem_init.mem"
 
 # Remove existing file to ensure a clean start
 rm -f "$OUTPUT_FILE"

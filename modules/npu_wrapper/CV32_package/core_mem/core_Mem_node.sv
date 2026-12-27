@@ -1,15 +1,18 @@
 `include "axi/typedef.svh"
+`include "obi/typedef.svh"
+`include "obi_typedefs.svh"
+import obi_pkg::*;
 
 module obi_ram_module #(
                         /// The OBI configuration for all ports.
-                        parameter obi_pkg::obi_cfg_t ObiCfg    = obi_pkg::ObiDefaultConfig,
+                        parameter obi_conf_CT::obi_cfg_t ObiCfg    = obi_conf_CT::ObiCustomConfig,
                         parameter int unsigned	AddrWidth = 32,
                         parameter int unsigned	DataWidth = 64,
                         parameter int unsigned	IdWidth = 8,
                         parameter int unsigned	MemDepth = 1024,
                         parameter	InitFile = "", // <-- Add parameter here
                         parameter type	obi_req_t = logic,
-                        parameter type	obi_resp_t = logic
+                        parameter type	obi_rsp_t = logic
                         ) (
                            input  logic	   clk_i,
                            input  logic	   rst_ni,
@@ -19,9 +22,9 @@ module obi_ram_module #(
                            output logic         rvalid_o,
                            input  logic         we_i,
                            input  logic [ 3:0]  be_i,
-                           input  logic [31:0]  addr_i,
-                           input  logic [31:0]  wdata_i,
-                           output logic [31:0]  rdata_o,
+                           input  logic [AddrWidth-1:0]  addr_i,
+                           input  logic [DataWidth-1:0]  wdata_i,
+                           output logic [DataWidth-1:0]  rdata_o,
                            // Status
                            output logic busy_o
                            );
@@ -30,7 +33,7 @@ module obi_ram_module #(
    // Internal Signals (Bridge to SRAM)
    // ---------------------------
    obi_req_t obi_req;
-   obi_resp_t obi_resp;
+   obi_rsp_t obi_resp;
    logic				mem_req;
    logic				mem_gnt;
    logic [ObiCfg.AddrWidth-1:0]     mem_addr;

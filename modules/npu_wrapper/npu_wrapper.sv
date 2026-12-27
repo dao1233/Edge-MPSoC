@@ -561,15 +561,56 @@ module npu_wrapper #(
    // =========================================================================
    // Instantiate CV32E41P CORE PACKAGE WITH SRAM INSTRUCTION AND DATA MEMORY
    // =========================================================================
+   // Signal connections for the CV32E41P core's OBI interface to shared memory
+   logic        data_req_o;
+   logic        data_gnt_i;
+   logic        data_rvalid_i;
+   logic        data_we_o;
+   logic [3:0]  data_be_o;
+   logic [31:0] data_addr_o;
+   logic [63:0] data_wdata_o;
+   logic [63:0] data_rdata_i;
+
    cv32e41p_top #(
         .AddrWidth(32),
-        .DataWidth(32),
+        .DataWidth(64),
         .MemDepth(1024),
-        .InitFileData("/home/dao-nguyen/Desktop/thesis_SoC/Edge-MPSoC/modules/npu_wrapper/CV32_package/core_mem/core_dataMem_init.mem"),
+      //   .InitFileData("/home/dao-nguyen/Desktop/thesis_SoC/Edge-MPSoC/modules/npu_wrapper/CV32_package/core_mem/core_dataMem_init.mem"),
         .InitFileInstr("/home/dao-nguyen/Desktop/thesis_SoC/Edge-MPSoC/app/app_cv32e41p/firmware.hex")
     ) cv32e41p_top_i (
         .clk_i(clk_i),
-        .rst_ni(rst_ni)
+        .rst_ni(rst_ni),
+        // OBI Interface for shared memory of the wrapper
+        .data_req_o(data_req_o),
+        .data_gnt_i(data_gnt_i),
+        .data_rvalid_i(data_rvalid_i),
+        .data_we_o(data_we_o),
+        .data_be_o(data_be_o),
+        .data_addr_o(data_addr_o),
+        .data_wdata_o(data_wdata_o),
+        .data_rdata_i(data_rdata_i)
+    );
+
+    // =========================================================================
+    // Instantiate Local Memory for CV32E41P Core
+    // =========================================================================
+    share_ram_module #(
+        .AddrWidth(32),
+        .DataWidth(64),
+        .MemDepth(1024),
+        .InitFile("")
+         
+    ) share_ram_module_i (
+        .clk(clk_i),
+        .rst_ni(rst_ni),
+        .obi_req_i(data_req_o),
+        .gnt_o(data_gnt_i),
+        .rvalid_o(data_rvalid_i),
+        .we_i(data_we_o),
+        .be_i(data_be_o),
+        .addr_i(data_addr_o[11:2]), // Assuming word-aligned addresses
+        .wdata_i(data_wdata_o),
+        .rdata_o(data_rdata_i)
     );
 
    // =========================================================================
